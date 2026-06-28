@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="page-root">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tswirty - تحت الصيانة</title>
+    <!-- استدعاء الخط -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0f0f11;
+            --card-bg: #1a1a1c;
+            --gold-accent: #c89b53;
+            --text-white: #f5f5f5;
+            --text-muted: #888888;
+            --border-color: #2a2a2a;
+            --red-rec: #ff3b30;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            /* خلفية شبكية خفيفة (Grid) لتعطي طابع الاستوديو/التصميم */
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* أنيماسيون الدخول */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* أنيماسيون النقطة الحمراء ديال التسجيل */
+        @keyframes blink {
+            0% { opacity: 1; box-shadow: 0 0 8px var(--red-rec); }
+            50% { opacity: 0.3; box-shadow: none; }
+            100% { opacity: 1; box-shadow: 0 0 8px var(--red-rec); }
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 5%;
+            border-bottom: 1px solid rgba(200, 155, 83, 0.1);
+            animation: fadeInUp 0.8s ease forwards;
+            position: relative;
+            z-index: 10;
+        }
+
+        .logo {
+            text-align: center;
+            user-select: none;
+        }
+
+        .logo h1 {
+            color: var(--gold-accent);
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 2px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .logo span {
+            color: var(--text-muted);
+            font-size: 11px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+        }
+
+        .lang-switch {
+            position: relative;
+        }
+
+        select {
+            background-color: rgba(255, 255, 255, 0.03);
+            color: var(--text-white);
+            border: 1px solid var(--border-color);
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 14px;
+            cursor: pointer;
+            outline: none;
+            appearance: none;
+            -webkit-appearance: none;
+            padding-inline-end: 35px;
+            transition: border 0.3s ease;
+        }
+        
+        select:hover {
+            border-color: var(--gold-accent);
+        }
+
+        select option {
+            background-color: var(--card-bg);
+            color: var(--text-white);
+        }
+
+        .lang-switch::after {
+            content: "▼";
+            font-size: 10px;
+            color: var(--gold-accent);
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            inset-inline-end: 15px;
+            pointer-events: none;
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        .maintenance-card {
+            background-color: rgba(28, 28, 28, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(200, 155, 83, 0.2);
+            border-radius: 16px;
+            padding: 60px 50px;
+            max-width: 650px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.3s forwards;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* خط ديكور فوق الكارط */
+        .maintenance-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold-accent), transparent);
+        }
+
+        /* واجهة الكاميرا (REC) */
+        .camera-ui {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .rec-dot {
+            width: 12px;
+            height: 12px;
+            background-color: var(--red-rec);
+            border-radius: 50%;
+            animation: blink 1.5s infinite;
+        }
+
+        .rec-text {
+            color: var(--text-white);
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        /* نصوص تتغير بنعومة */
+        .fade-text {
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .maintenance-card h2 {
+            font-size: 36px;
+            color: var(--gold-accent);
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .maintenance-card p {
+            font-size: 18px;
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        /* شريط تحميل وهمي كيعطي طابع الإنتاج */
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background-color: var(--border-color);
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            width: 40%;
+            height: 100%;
+            background-color: var(--gold-accent);
+            border-radius: 4px;
+            position: absolute;
+            animation: loadProgress 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes loadProgress {
+            0% { width: 10%; left: 0; }
+            100% { width: 40%; left: 60%; }
+        }
+
+        @media (max-width: 600px) {
+            header { padding: 20px; flex-direction: column; gap: 20px; }
+            .maintenance-card { padding: 40px 20px; }
+            .maintenance-card h2 { font-size: 28px; }
+            .maintenance-card p { font-size: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <h1>Tswirty.com</h1>
+            <span>Video & Photo Studio</span>
+        </div>
+        <div class="lang-switch">
+            <select id="languageSelector" onchange="switchLanguage()">
+                <option value="ar" selected>العربية</option>
+                <option value="fr">Français</option>
+                <option value="en">English</option>
+            </select>
+        </div>
+    </header>
+
+    <main>
+        <div class="maintenance-card">
+            
+            <!-- مؤشر التسجيل (REC) -->
+            <div class="camera-ui">
+                <div class="rec-dot"></div>
+                <div class="rec-text">REC</div>
+            </div>
+
+            <!-- النصوص التي ستتغير -->
+            <div id="text-container" class="fade-text">
+                <h2 id="m-title">الموقع تحت الصيانة</h2>
+                <p id="m-desc">نحن في الكواليس نقوم بإعداد وضبط العدسات لنقدم لكم تجربة بصرية احترافية تليق بكم. سنعود قريباً جداً لتسليط الضوء على إبداعاتنا!</p>
+            </div>
+
+            <!-- شريط التحميل السينمائي -->
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        // قاموس اللغات مخصص لاستوديو التصوير
+        const translations = {
+            ar: {
+                dir: "rtl",
+                title: "الموقع تحت الصيانة",
+                desc: "نحن في الكواليس نقوم بإعداد وضبط العدسات لنقدم لكم تجربة بصرية احترافية تليق بكم. سنعود قريباً جداً لتسليط الضوء على إبداعاتنا!"
+            },
+            fr: {
+                dir: "ltr",
+                title: "Site en Maintenance",
+                desc: "Nous sommes dans les coulisses pour ajuster nos objectifs et vous offrir une expérience visuelle professionnelle. Nous serons de retour très bientôt !"
+            },
+            en: {
+                dir: "ltr",
+                title: "Site Under Maintenance",
+                desc: "We are behind the scenes adjusting our lenses to bring you a professional visual experience. We will be back online very soon!"
+            }
+        };
+
+        function switchLanguage() {
+            const lang = document.getElementById("languageSelector").value;
+            const rootElement = document.getElementById("page-root");
+            const textContainer = document.getElementById("text-container");
+            
+            // 1. اختفاء النص ببطء
+            textContainer.style.opacity = 0;
+            textContainer.style.transform = "translateY(10px)";
+            
+            setTimeout(() => {
+                // 2. تغيير الاتجاه والنصوص
+                rootElement.setAttribute("lang", lang);
+                rootElement.setAttribute("dir", translations[lang].dir);
+                
+                document.getElementById("m-title").innerText = translations[lang].title;
+                document.getElementById("m-desc").innerText = translations[lang].desc;
+                
+                // 3. ظهور النص من جديد ببطء
+                textContainer.style.opacity = 1;
+                textContainer.style.transform = "translateY(0)";
+            }, 400); // 400ms هي مدة الانتظار باش يكمل الاختفاء
+        }
+    </script>
+</body>
+</html>
